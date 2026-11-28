@@ -112,9 +112,9 @@ Siguen abiertos según `ESTADO_PROYECTO.md`, sin verificar el 28-11:
 
 | ID | Tarea | Prioridad |
 |---|---|---|
-| S-01 | Enviar a Balliu el pedido `#SANTAVILA1001` y añadir el seguimiento en Shopify cuando lo den. | P0 |
-| S-02 | Pegar los cinco HTML de `content/politicas/` en Configuración → Políticas, o dar el permiso `write_legal_policies` a la app «Santavila Admin». Hasta entonces la política de envíos contradice a la tienda. | P0 |
-| S-03 | Confirmar que alguien lee `hola@santavila.com` a diario; es el único aviso de pedido nuevo. | P0 |
+| S-01 | ~~Enviar a Balliu el pedido `#SANTAVILA1001`~~ ✅ enviado (28-11). Queda añadir el seguimiento en Shopify cuando Balliu lo dé. | P0 |
+| S-02 | ~~Pegar los cinco HTML de `content/politicas/` en Configuración → Políticas~~ ✅ hecho y comprobado por API (28-11). | — |
+| S-03 | ~~Confirmar que alguien lee `hola@santavila.com` a diario~~ ✅ lo revisa Sergio a diario. | — |
 | S-04 | Comprobar si la burbuja de Shopify Inbox sale en la web y, si sale, desactivarla. | P1 |
 | S-05 | Decidir las 5 fichas activas sin publicar (6.091,95 €) y la funda de parasol con la foto equivocada. | P1 |
 | S-06 | Preguntar a Balliu y Hevea portes y plazo reales: hoy el envío es gratis desde 500 € sin conocer el coste. | P1 |

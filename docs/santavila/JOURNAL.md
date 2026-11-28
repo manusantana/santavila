@@ -97,7 +97,10 @@ que el cliente lo perciba**.
 
 ### Lo que quedó sin hacer
 
-- **Políticas legales: no aplicadas.** La API no deja escribirlas (falta el permiso
+- **Políticas legales: aplicadas por Sergio el 28-11 por la noche** (pegadas a mano en el panel y
+  comprobadas después por API: las cinco coinciden con `content/politicas/`, sin rastro del Gmail,
+  y la de envíos ya dice península y «entre 7 y 30 días»). Lo que sigue describe por qué no se
+  pudieron aplicar por script. La API no deja escribirlas (falta el permiso
   `write_legal_policies`) y el editor del panel se colgó al pegar el texto. Los cinco HTML están
   listos en [`content/politicas/`](../../content/politicas/): `envios.html` reescrita (península,
   7 a 30 días, sin la frase de «distintos centros logísticos») y las otras cuatro con el Gmail
