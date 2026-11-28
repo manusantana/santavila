@@ -3,9 +3,14 @@
 > **Documento vivo**: foto completa del proyecto en una página. Actualizar al cierre de cada
 > bloque grande; el detalle histórico sigue en `JOURNAL.md` (cronológico) y los informes fechados.
 > Última actualización: **2026-09-15**.
+>
+> ⚠️ **Nota del 2026-11-28:** el 27-11 entró el primer pedido y la tienda se preparó para dropshipping
+> (envíos solo a península, plazo de 7 a 30 días, atención solo por email). El resto de esta página
+> sigue siendo la foto del 15-09. Lo vigente está en `JOURNAL.md` (entrada del 28-11) y en el bloque
+> «Relevo 2026-11-28» de `BACKLOG_SANTAVILA.md`.
 
 ## La tienda en una línea
-Shopify `mueblesexterior.myshopify.com` → **santavila.com** · mobiliario de exterior (Hevea 111 + Balliu 60 productos ACTIVE) · idioma `es` · sin ventas aún: fase de visibilidad.
+Shopify `mueblesexterior.myshopify.com` → **santavila.com** · mobiliario de exterior (Hevea 111 + Balliu 60 productos ACTIVE) · idioma `es` · primer pedido el 27-11-2026 (`#SANTAVILA1001`).
 
 ## Infraestructura y flujos (cómo se trabaja)
 | Cosa | Estado / cómo |

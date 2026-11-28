@@ -13,6 +13,131 @@
 
 ---
 
+## 2026-11-28 — PRIMER PEDIDO, TIENDA PREPARADA PARA DROPSHIPPING Y RELEVO A MANU
+
+> **Punto de entrada para Manu.** Lo que hay que hacer ahora está en
+> [`BACKLOG_SANTAVILA.md`](BACKLOG_SANTAVILA.md), bloque «Relevo 2026-11-28». Esta entrada cuenta
+> qué pasó, qué se cambió en la tienda y qué se decidió, para que nada te pille por sorpresa.
+> Todo lo de aquí está comprobado contra la Admin API el 28-11-2026.
+
+### Qué pasó
+
+El 27-11 entró **el primer pedido**, `#SANTAVILA1001`: una mesa Nora de Balliu, 282,90 € (224,95 € +
+57,95 € de envío). **Nadie se enteró.** La tienda llevaba sin tocarse desde octubre y tenía dos
+fallos que se sumaron:
+
+1. **No había ningún destinatario de avisos de pedido nuevo** (Configuración → Notificaciones →
+   Empleados). Nadie recibía correo al entrar un pedido.
+2. **La preparación automática estaba activada.** Shopify marcó el pedido como preparado y lo
+   archivó solo, sin seguimiento y sin que nadie lo hubiera pedido al proveedor.
+
+Sergio lo vio al revisar la tienda. El pedido a Balliu lo envía él por correo; cuando Balliu dé
+número de seguimiento hay que añadirlo al pedido en Shopify.
+
+A partir de ahí Sergio pidió revisar la tienda entera con una idea: **trabajar en dropshipping sin
+que el cliente lo perciba**.
+
+### Decisiones de negocio (de Sergio, 28-11)
+
+| Tema | Decisión |
+|---|---|
+| Plazo de entrega | Mínimo 7 días. En la tienda se escribe **«entre 7 y 30 días»**; el tope de 30 es el que ya figuraba y Sergio no lo ha cambiado. |
+| Dónde se entrega | **Solo España peninsular.** Ni Baleares, ni Canarias, ni Ceuta, ni Melilla. |
+| Marcas | Balliu y Hevea **se siguen mostrando**, con sus landings y el «somos distribuidor online». Enseñar la marca no delata el dropshipping; lo delataba la palabra «proveedor». |
+| Atención al cliente | **Solo por email.** Se quitan WhatsApp y chat de todos los textos: no hay número configurado ni chat atendido. |
+
+### Qué se cambió en la tienda
+
+**Configuración (no pasa por git):**
+
+- Preparación automática de pedidos: **desactivada**. Los pedidos nuevos quedan como «No preparado».
+- Avisos de pedido nuevo: añadido `hola@santavila.com` para todos los pedidos.
+- Envíos: del perfil general se eliminan las zonas «UE» (8,99 €) e «Internacional» (12,99 €), que
+  permitían comprar un mueble de 2.800 € desde Japón pagando 12,99 € de portes. Baleares sale de
+  los cuatro perfiles con productos. Las zonas se llaman ahora «España peninsular»; las tarifas no
+  cambian.
+- Mercados: «European Union» y «Ceuta, Las Palmas, Melilla y Tenerife» pasan a **borrador**.
+  Baleares sale del mercado peninsular. «Spain» sigue activo.
+- Inventario: se quita el rastreo en las 122 variantes que lo tenían (111 fichas de Hevea con un
+  stock ficticio de 10, que habrían dejado de venderse al décimo pedido, y 5 de Balliu). Había
+  **11 variantes que no se podían comprar** por estar a 0 con la venta bloqueada; ya se venden.
+
+**Contenido (datos de la tienda, tampoco pasa por git):**
+
+- Preguntas frecuentes de ficha, metafield `santavila.faq`, **163 productos**: cambia la respuesta a
+  «¿Cuánto tarda en llegar el pedido?». Ya no dice «según disponibilidad del proveedor».
+- Página `/pages/envio`: plazo nuevo y un apartado «Dónde entregamos».
+- Página `/pages/sobre-santavila`: «proveedores especializados» pasa a «fabricantes especializados».
+- Colecciones `balliu` y `hevea`: cambia la frase del plazo en sus preguntas frecuentes. Nada más.
+
+**Tema (en producción y en git, commits `5e85cc8` y `3fcbf33`):**
+
+- Plazo y ámbito: `santavila-product`, `santavila-trust`, `santavila-pdp-accordions`,
+  `santavila-services`, `santavila-spain`, `cart-summary` y `llms.txt`.
+- WhatsApp y chat fuera: los anteriores más `santavila-pdp-social`, `header-drawer` y
+  `santavila-contact`. En `page.contact.json` se oculta la tarjeta «Chat en directo».
+
+### Manu: tres cosas tuyas que se tocaron
+
+1. **`templates/index.json` y `templates/product.json` se parchearon en vivo.** Se leyó la versión
+   publicada, se cambiaron tres frases y se volvió a subir; el resto de tu trabajo del editor quedó
+   igual. Las frases:
+   - Home, bloque «España»: «con proveedores nacionales» → «de la mano de fabricantes nacionales».
+   - Home, bloque de servicios: plazo → «Plazo de entrega de 7 a 30 días, visible antes de comprar.»
+     y atención → «Por email. Te ayudamos con medidas, combinaciones y proyectos de terraza.»
+   - Plantilla de producto: dos frases que invitaban a escribir por WhatsApp o chat ahora remiten a
+     `hola@santavila.com`.
+
+   **Las copias de esos dos ficheros en git no se han tocado y no coinciden con producción** (ya
+   diferían antes). Si subes la copia local, pisas el cambio.
+2. **Los textos nuevos de FAQ, colecciones y páginas no han pasado por ti.** Están redactados para
+   quitar «proveedor» y unificar el plazo, no optimizados. Revísalos con criterio SEO y GEO.
+3. **`llms.txt`** dice ahora «atención por email, y entrega en España peninsular con un plazo
+   estimado de entre 7 y 30 días».
+
+### Lo que quedó sin hacer
+
+- **Políticas legales: no aplicadas.** La API no deja escribirlas (falta el permiso
+  `write_legal_policies`) y el editor del panel se colgó al pegar el texto. Los cinco HTML están
+  listos en [`content/politicas/`](../../content/politicas/): `envios.html` reescrita (península,
+  7 a 30 días, sin la frase de «distintos centros logísticos») y las otras cuatro con el Gmail
+  cambiado por `hola@santavila.com`. Mientras no se peguen, **la política de envíos publicada sigue
+  diciendo «3 a 10 días laborables» y «Baleares: consultar»**, en contradicción con el resto.
+- **Burbuja de chat:** no se comprobó si la de Shopify Inbox está activa en la web. Si lo está,
+  sigue saliendo aunque los textos ya no la mencionen.
+- **Sin revisar:** plantillas de correo al cliente y métodos de pago.
+
+### Hallazgos de la revisión que siguen abiertos
+
+- **Legal:** la cláusula de «24 horas» para reclamar daños de transporte es difícil de sostener
+  frente a un consumidor. En el pie, «Política de Cookies» enlaza al aviso legal y no hay enlace a
+  devoluciones. El dominio del remitente no tiene DMARC. Las cuentas de cliente se sirven desde
+  `shopify.com`, no desde `santavila.com`.
+- **Claims:** «Hecho en España / Diseño y fabricación en España» aparece en todas las fichas y en
+  la home. Hay que confirmarlo con Balliu y Hevea producto a producto o matizarlo.
+- **Envíos:** ninguna variante tiene peso (hoy no rompe nada: las tarifas van por precio). El envío
+  es gratis desde 500 € sin saber qué cobra el proveedor de portes. Entre 499,01 € y 499,99 € el
+  perfil general no ofrece ninguna tarifa. El perfil «Envio Hevea Standard» está vacío.
+- **Rastro del proveedor que se decidió no tocar:** 60 URL de producto empiezan por `balliu-`, 34
+  ficheros de imagen llevan «balliu» en el nombre y 4 textos alternativos citan «el catálogo del
+  fabricante».
+- **Catálogo:** siguen las 5 fichas activas sin publicar (6.091,95 €) y la funda de parasol con la
+  foto equivocada, ya señaladas el 08-09. La mesa Nora se vende como «72×72 cm» y su title tag dice
+  «72 cm»; la tarifa de Balliu la da como Ø70 y grupo G2, y el metafield dice G1.
+
+### Sobre los documentos y las herramientas
+
+- `ESTADO_PROYECTO.md` decía «sin ventas aún». Ya hay una. Se ha corregido la cabecera; el resto
+  del documento sigue siendo la foto del 15-09.
+- **Los backups de hoy no están en git** (`backups/` está en `.gitignore`): estado anterior de
+  envíos, mercados, inventario, textos, políticas y plantillas JSON. Están en el portátil de Sergio.
+- En el portátil de Sergio **faltan las credenciales de Google** (`token.json`, `client_secret*.json`)
+  y el `.venv`: desde ahí no se puede consultar Search Console, GA4 ni Merchant. Por eso el repaso
+  de SEO, GEO y Search Console no se ha empezado y pasa a Manu.
+- Metricool no está autorizado en esa máquina. Sergio revisará él las redes.
+
+---
+
 ## 2026-09-08 (G) — CIERRE DE SESIÓN · AUDITORÍA FINAL Y TRASPASO
 
 > **Punto de entrada para quien siga:**

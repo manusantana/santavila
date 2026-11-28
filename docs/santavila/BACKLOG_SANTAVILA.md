@@ -1,6 +1,6 @@
 # BACKLOG_SANTAVILA.md
 
-**Snapshot:** 2026-05-06
+**Snapshot:** 2026-05-06 (fases) · **Relevo vivo:** 2026-11-28 (primer bloque)
 **Base:** hallazgos de [`AUDITORIA_SANTAVILA.md`](AUDITORIA_SANTAVILA.md) + estructura de fases de [`../../plan_santavila_shopify/plan_santavila.md`](../../plan_santavila_shopify/plan_santavila.md).
 
 ## Cómo leer este backlog
@@ -18,6 +18,120 @@ Cada tarea tiene un **ID estable** (`F0-01`, `F1-02`…) que se puede citar en c
 | **Validación** | Cómo confirmar que la tarea está bien cerrada antes de pasar a la siguiente |
 
 **Regla operativa global:** ningún cambio en producción sin validación previa. Todo lo de theme se prueba primero en theme duplicado (`shopify theme push --unpublished`).
+
+---
+
+## RELEVO 2026-11-28 — Lo que toca ahora
+
+> Bloque vivo, por delante de las fases de mayo, que quedan como histórico. Contexto completo en
+> [`JOURNAL.md`](JOURNAL.md), entrada del 28-11-2026: primer pedido, tienda preparada para
+> dropshipping y decisiones de Sergio (plazo de 7 a 30 días, solo península, atención solo por email).
+>
+> Antes de empezar: `git pull`, y lee esa entrada. **No subas `templates/index.json` ni
+> `templates/product.json` desde git**: se parchearon en vivo y la copia local no coincide (R-03).
+
+### Para Manu
+
+#### R-01 · Delta de Search Console · P0
+
+- **Por qué:** vencido desde el 13-09. Son dos meses y medio sin medir, y el último dato es del 30-08
+  (1.040 impresiones en 28 días).
+- **Qué:** correr `scripts/gsc_baseline.py` y `scripts/gsc_opportunities.py`, y escribir el
+  `GEO-DELTA-2026-11-xx.md`. Tomarlo también como línea base de los cambios del 28-11.
+- **Requiere:** credenciales de Google, que solo están en tu máquina.
+- **Validación:** delta publicado en `docs/santavila/` con impresiones, clics y posición por cluster.
+
+#### R-02 · Merchant Center tras cerrar mercados y envíos · P0
+
+- **Por qué:** el mercado «European Union» está en borrador y ya no hay zonas de envío fuera de la
+  península. Los desaprobados por envío a BG, HR y MT y el `language_mismatch` deberían
+  desaparecer, pero no se ha podido comprobar.
+- **Qué:** `scripts/merchant_diagnostics.py` sobre la cuenta `5781655181`. Revisar que la
+  configuración de envío de Merchant diga península y entre 7 y 30 días, y que no anuncie países
+  a los que ya no se sirve.
+- **Validación:** diagnóstico sin incidencias de envío ni de idioma, o lista de las que queden.
+
+#### R-03 · Sincronizar las plantillas del editor con git · P1
+
+- **Por qué:** `templates/index.json` y `templates/product.json` difieren entre git y producción.
+  Git es la fuente de verdad y ahora mismo no lo es para esos dos ficheros.
+- **Qué:** bajar las dos plantillas publicadas y hacer commit. Comprobar que conservan las frases
+  del 28-11 (lista en el journal).
+- **Riesgo:** alto si se hace al revés. Subir la copia local devuelve «proveedor», «hasta 30 días»
+  y «WhatsApp y chat» a la home y a la ficha.
+
+#### R-04 · Revisar los textos del 28-11 con criterio SEO y GEO · P1
+
+- **Por qué:** se redactaron para quitar «proveedor» y unificar el plazo, sin optimizar.
+- **Qué revisar:**
+  - Respuesta de «¿Cuánto tarda en llegar el pedido?» en `santavila.faq` (163 productos; alimenta
+    el FAQPage de la ficha).
+  - Frase del plazo en las descripciones de las colecciones `balliu` y `hevea`.
+  - Páginas `/pages/envio` (apartado nuevo «Dónde entregamos») y `/pages/sobre-santavila`.
+  - `llms.txt` y los textos del tema (lista de ficheros en el journal).
+- **Límite:** el plazo «entre 7 y 30 días», «solo península» y «atención por email» son decisión de
+  Sergio. Se puede mejorar la redacción, no cambiar el dato.
+
+#### R-05 · Repaso de SEO, GEO y Search Console · P1
+
+- **Por qué:** Sergio quiere repasar todos los verticales para dejar la tienda en la mejor posición.
+  No se ha empezado: depende de R-01 y de las credenciales de Google.
+- **Qué:** auditoría técnica, de contenido y de visibilidad en buscadores de IA sobre el estado
+  actual, comparada con `GEO-AUDIT-REPORT.md` (raíz del repo) y `SEO-BASELINE.md`.
+- **A tener en cuenta:** el tema no declara envío ni devoluciones en los datos estructurados de
+  producto (no hay `shippingDetails` ni `hasMerchantReturnPolicy`). Con plazo y ámbito ya cerrados,
+  se pueden añadir.
+- **Dependencia:** R-01.
+
+#### R-06 · Guía de resina profesional y lote 5 de redes · P1
+
+- **Por qué:** era la siguiente guía decidida («Tumbonas de resina para piscinas comunitarias y
+  hostelería», 76 impresiones) y sigue sin escribir. Las redes están programadas solo hasta el 11-10.
+- **Qué:** escribir y publicar la guía; preparar el lote 5 a partir de ella.
+- **Dependencia:** Sergio va a revisar Metricool antes de programar nada.
+
+#### R-07 · Tus pendientes que venían de septiembre · P2
+
+Siguen abiertos según `ESTADO_PROYECTO.md`, sin verificar el 28-11:
+
+- Renombrar los filtros «Availability/Price» en Search & Discovery.
+- Correo a Balliu y Hevea: figurar como distribuidor y pedir los EAN.
+- Google Business Profile (falta el móvil).
+- Pinterest: meta-tag de dominio y tres tableros.
+- Bing Webmaster, importando de Search Console, y después IndexNow.
+- Cuentas de Wikidata y LinkedIn.
+- OK al borrado de las 9 mesas en borrador.
+
+#### R-08 · Credenciales de Google en el portátil de Sergio · P2
+
+- **Qué:** pasarle `token.json` y `client_secret*.json` por un canal seguro, nunca por git, y
+  montar el `.venv` con Python 3.12 o superior.
+- **Para qué:** que Search Console, GA4 y Merchant se puedan consultar desde las dos máquinas.
+
+### Para Sergio
+
+| ID | Tarea | Prioridad |
+|---|---|---|
+| S-01 | Enviar a Balliu el pedido `#SANTAVILA1001` y añadir el seguimiento en Shopify cuando lo den. | P0 |
+| S-02 | Pegar los cinco HTML de `content/politicas/` en Configuración → Políticas, o dar el permiso `write_legal_policies` a la app «Santavila Admin». Hasta entonces la política de envíos contradice a la tienda. | P0 |
+| S-03 | Confirmar que alguien lee `hola@santavila.com` a diario; es el único aviso de pedido nuevo. | P0 |
+| S-04 | Comprobar si la burbuja de Shopify Inbox sale en la web y, si sale, desactivarla. | P1 |
+| S-05 | Decidir las 5 fichas activas sin publicar (6.091,95 €) y la funda de parasol con la foto equivocada. | P1 |
+| S-06 | Preguntar a Balliu y Hevea portes y plazo reales: hoy el envío es gratis desde 500 € sin conocer el coste. | P1 |
+| S-07 | Confirmar el claim «Hecho en España» con cada proveedor o matizarlo. | P1 |
+| S-08 | Llevar a quien os asesore en lo legal la cláusula de 24 horas para daños, la política de cookies (el pie enlaza al aviso legal) y el enlace a devoluciones que falta en el pie. | P2 |
+| S-09 | Mesa Nora: aclarar la medida (vendemos 72×72 cm; Balliu dice Ø70) y el grupo de tarifa (G2, el metafield dice G1). | P2 |
+| S-10 | Revisar Metricool y autorizarlo para reprogramar redes. | P2 |
+| S-11 | Revisar plantillas de correo al cliente y métodos de pago, que quedaron sin mirar. | P2 |
+
+### Mejoras detectadas, sin dueño todavía
+
+- Escribir el procedimiento de pedido a proveedor: no existe, y el primero se resolvió a mano.
+- Añadir peso a las variantes y cerrar el hueco de tarifa entre 499,01 € y 499,99 €.
+- Eliminar el perfil de envío vacío «Envio Hevea Standard».
+- Configurar DMARC y servir las cuentas de cliente desde `santavila.com`.
+- Decidir si se limpian los rastros del proveedor que no ve el cliente medio: 60 URL que empiezan
+  por `balliu-` (exigiría redirecciones), 34 nombres de fichero de imagen y 4 textos alternativos.
 
 ---
 
