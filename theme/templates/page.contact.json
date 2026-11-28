@@ -16,7 +16,7 @@
         "eyebrow": "Hablemos",
         "email": "hola@santavila.com",
         "whatsapp": "",
-        "show_chat": true
+        "show_chat": false
       }
     }
   },
