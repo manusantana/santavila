@@ -25,7 +25,8 @@ WhatsApp sigue fuera.
 - **Ajustes de Inbox:**
   - Agente de IA: **apagado**. Estaba encendido para todas las conversaciones y sin entrenar.
   - Acceso al chat: de «iniciar sesión» a **nombre y correo**, sin casilla de suscripción a marketing.
-  - Horario de atención: sin configurar. Atiende Sergio desde la app del móvil.
+  - Horario de atención: **lunes a sábado, de 10:00 a 20:00**; domingo sin atención (zona horaria
+    de Madrid). Atiende Sergio desde la app del móvil. La «primera respuesta automatizada» está apagada.
 - **Textos:** vuelve «email y chat» a ficha, carrito, menú móvil, franja de confianza, servicios,
   acordeón, sello de atención y `llms.txt`, y la tarjeta «Chat en directo» a la página de contacto.
   En `index.json` y `product.json`, parche en vivo de una frase en cada uno.

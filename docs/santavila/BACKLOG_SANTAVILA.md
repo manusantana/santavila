@@ -116,7 +116,7 @@ Siguen abiertos según `ESTADO_PROYECTO.md`, sin verificar el 28-11:
 | S-01 | ~~Enviar a Balliu el pedido `#SANTAVILA1001`~~ ✅ enviado (28-11). Queda añadir el seguimiento en Shopify cuando Balliu lo dé. | P0 |
 | S-02 | ~~Pegar los cinco HTML de `content/politicas/` en Configuración → Políticas~~ ✅ hecho y comprobado por API (28-11). | — |
 | S-03 | ~~Confirmar que alguien lee `hola@santavila.com` a diario~~ ✅ lo revisa Sergio a diario. | — |
-| S-04 | ~~Burbuja de Shopify Inbox~~ ✅ decidido lo contrario: el chat se activó el 29-11 y lo atiende Sergio desde el móvil. Queda configurar el horario de atención en Inbox. | P2 |
+| S-04 | ~~Burbuja de Shopify Inbox~~ ✅ decidido lo contrario: el chat se activó el 29-11 y lo atiende Sergio desde el móvil. Horario configurado: L-S de 10:00 a 20:00. | — |
 | S-05 | Decidir las 5 fichas activas sin publicar (6.091,95 €) y la funda de parasol con la foto equivocada. | P1 |
 | S-06 | Preguntar a Balliu y Hevea portes y plazo reales: hoy el envío es gratis desde 500 € sin conocer el coste. | P1 |
 | S-07 | Confirmar el claim «Hecho en España» con cada proveedor o matizarlo. | P1 |
