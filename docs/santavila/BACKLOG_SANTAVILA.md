@@ -55,7 +55,8 @@ Cada tarea tiene un **ID estable** (`F0-01`, `F1-02`…) que se puede citar en c
 
 - **Por qué:** `templates/index.json` y `templates/product.json` difieren entre git y producción.
   Git es la fuente de verdad y ahora mismo no lo es para esos dos ficheros.
-- **Qué:** bajar las dos plantillas publicadas y hacer commit. Comprobar que conservan las frases
+- **Qué:** bajar las dos plantillas publicadas y hacer commit. Desde el 29-11 se suma
+  `config/settings_data.json`, donde quedó guardada la incrustación del chat de Inbox. Comprobar que conservan las frases
   del 28-11 (lista en el journal).
 - **Riesgo:** alto si se hace al revés. Subir la copia local devuelve «proveedor», «hasta 30 días»
   y «WhatsApp y chat» a la home y a la ficha.
@@ -69,7 +70,7 @@ Cada tarea tiene un **ID estable** (`F0-01`, `F1-02`…) que se puede citar en c
   - Frase del plazo en las descripciones de las colecciones `balliu` y `hevea`.
   - Páginas `/pages/envio` (apartado nuevo «Dónde entregamos») y `/pages/sobre-santavila`.
   - `llms.txt` y los textos del tema (lista de ficheros en el journal).
-- **Límite:** el plazo «entre 7 y 30 días», «solo península» y «atención por email» son decisión de
+- **Límite:** el plazo «entre 7 y 30 días», «solo península» y «atención por email y chat» (sin WhatsApp) son decisión de
   Sergio. Se puede mejorar la redacción, no cambiar el dato.
 
 #### R-05 · Repaso de SEO, GEO y Search Console · P1
@@ -115,7 +116,7 @@ Siguen abiertos según `ESTADO_PROYECTO.md`, sin verificar el 28-11:
 | S-01 | ~~Enviar a Balliu el pedido `#SANTAVILA1001`~~ ✅ enviado (28-11). Queda añadir el seguimiento en Shopify cuando Balliu lo dé. | P0 |
 | S-02 | ~~Pegar los cinco HTML de `content/politicas/` en Configuración → Políticas~~ ✅ hecho y comprobado por API (28-11). | — |
 | S-03 | ~~Confirmar que alguien lee `hola@santavila.com` a diario~~ ✅ lo revisa Sergio a diario. | — |
-| S-04 | Comprobar si la burbuja de Shopify Inbox sale en la web y, si sale, desactivarla. | P1 |
+| S-04 | ~~Burbuja de Shopify Inbox~~ ✅ decidido lo contrario: el chat se activó el 29-11 y lo atiende Sergio desde el móvil. Queda configurar el horario de atención en Inbox. | P2 |
 | S-05 | Decidir las 5 fichas activas sin publicar (6.091,95 €) y la funda de parasol con la foto equivocada. | P1 |
 | S-06 | Preguntar a Balliu y Hevea portes y plazo reales: hoy el envío es gratis desde 500 € sin conocer el coste. | P1 |
 | S-07 | Confirmar el claim «Hecho en España» con cada proveedor o matizarlo. | P1 |

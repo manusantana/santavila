@@ -13,6 +13,30 @@
 
 ---
 
+## 2026-11-29 — CHAT DE SHOPIFY INBOX ACTIVADO
+
+Corrige una decisión del 28-11: la atención ya no es «solo por email», es **por email y chat**.
+WhatsApp sigue fuera.
+
+- **Qué había:** Inbox estaba instalado pero el chat figuraba «Inactivo»; nunca se había añadido
+  al tema, así que la burbuja no salía en la web.
+- **Qué se hizo:** se activó la incrustación «Chat de la tienda online» en el tema en vivo, con
+  fondo crema `#F7F4EC` y texto `#23251D`. La burbuja ya sale en santavila.com (comprobado).
+- **Ajustes de Inbox:**
+  - Agente de IA: **apagado**. Estaba encendido para todas las conversaciones y sin entrenar.
+  - Acceso al chat: de «iniciar sesión» a **nombre y correo**, sin casilla de suscripción a marketing.
+  - Horario de atención: sin configurar. Atiende Sergio desde la app del móvil.
+- **Textos:** vuelve «email y chat» a ficha, carrito, menú móvil, franja de confianza, servicios,
+  acordeón, sello de atención y `llms.txt`, y la tarjeta «Chat en directo» a la página de contacto.
+  En `index.json` y `product.json`, parche en vivo de una frase en cada uno.
+
+**Manu:** la incrustación se guarda en `config/settings_data.json` del tema en vivo. Es un tercer
+fichero del editor que ya no coincide con git, junto a `index.json` y `product.json` (R-03).
+En la home, la burbuja queda pegada al botón «Amueblar por espacio» y al sello circular; revisar
+la posición si molesta.
+
+---
+
 ## 2026-11-28 — PRIMER PEDIDO, TIENDA PREPARADA PARA DROPSHIPPING Y RELEVO A MANU
 
 > **Punto de entrada para Manu.** Lo que hay que hacer ahora está en
