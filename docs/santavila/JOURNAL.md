@@ -26,7 +26,12 @@ WhatsApp sigue fuera.
   - Agente de IA: **apagado**. Estaba encendido para todas las conversaciones y sin entrenar.
   - Acceso al chat: de «iniciar sesión» a **nombre y correo**, sin casilla de suscripción a marketing.
   - Horario de atención: **lunes a sábado, de 10:00 a 20:00**; domingo sin atención (zona horaria
-    de Madrid). Atiende Sergio desde la app del móvil. La «primera respuesta automatizada» está apagada.
+    de Madrid). Atiende Sergio desde la app del móvil.
+  - Primera respuesta automatizada: **activada**, con dos mensajes propios. En horario: «¡Gracias por
+    escribirnos! Te contestamos enseguida. Si tienes que irte, te respondemos al correo que nos has
+    dejado.» Fuera de horario: «Ahora mismo no estamos, pero leemos todos los mensajes. Atendemos de
+    lunes a sábado, de 10:00 a 20:00. Cuéntanos qué necesitas y te respondemos al correo que nos
+    has dejado.» Si cambia el horario, hay que cambiar también este segundo mensaje.
 - **Textos:** vuelve «email y chat» a ficha, carrito, menú móvil, franja de confianza, servicios,
   acordeón, sello de atención y `llms.txt`, y la tarjeta «Chat en directo» a la página de contacto.
   En `index.json` y `product.json`, parche en vivo de una frase en cada uno.
